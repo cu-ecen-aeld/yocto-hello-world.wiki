@@ -145,10 +145,10 @@ Below is the step-by-step procedure to add a simple package, hello world to Yoct
 | Sr.No |                               |     Buildroot      | Yocto          |
 | ---------------- | ---------------    | ---------------- | ---------------- |
 |  1    |Setting Target configuration    |  cd  buildroot/ | cd meta-ecen5013/recipes-ecen5013/images|
-                                         |   make menuconfig     |      add/edit core-image-ecen5013.bb |
+|       |                                |   make menuconfig     |      add/edit core-image-ecen5013.bb |
 |  2    |  Build Target image            |  make -c buildroot defconfig | bitbake core-image-ecen5013 |
 |  3    | Recipe/package files location  |  ex.  example.mk |   ex. example-config_0.1.bb |
-                                         | path: base_external/package/|  path: meta-layer/recipe-example/examples/courseproject|
+|       |                                 | path: base_external/package/|  path: meta-layer/recipe-example/examples/courseproject|
 |  4    | Rootfs path / work directory |  buildroot/output/target/   |   build/tmp/work/qemuarm64-poky-linux/core-image-ecen5013/1.0-r0/rootfs|
 
  
