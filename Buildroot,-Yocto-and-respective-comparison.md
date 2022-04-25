@@ -18,7 +18,9 @@ Below is the step-by-step procedure to add a simple package, hello world to buil
 4. Inside the ecen5013-hello-world folder create two files namely Config.in and aesd-hello-world.mk. Note, the package name in Config.in, 
    BR2_PACKAGE_ECEN5013_HELLO_WORLD here, must be synchronous with that of the respective folder, ecen5013-hello-world in this case, for proper 
    functionality. Here we utilize underscore in place of hyphen in make variables since C recognizes only underscore for identifier names.
-
+   For more information refer below link:
+    
+   https://buildroot.org/downloads/manual/manual.html#adding-packages
 
 5. Then, inside the ecen5013-hello-world.mk file, we provide the git commit id which we had created in step 2. 
 
@@ -148,7 +150,8 @@ Below is the step-by-step procedure to add a simple package, hello world to Yoct
 |       |                                |   make menuconfig     |      add/edit core-image-ecen5013.bb |
 |  2    |  Build Target image            |  make -c buildroot defconfig | bitbake core-image-ecen5013 |
 |  3    | Recipe/package files location  |  ex.  example.mk |   ex. example-config_0.1.bb |
-|       |                                 | path: base_external/package/|  path: meta-layer/recipe-example/examples/courseproject|
-|  4    | Rootfs path / work directory |  buildroot/output/target/   |   build/tmp/work/qemuarm64-poky-linux/core-image-ecen5013/1.0-r0/rootfs|
+|       |                                | path: base_external/package/|  path: meta-layer/recipe-example/examples/|
+|  4    | Builtin Recipe/package location               | path: buildroot/package/    | path: poky/ |   
+|  5    | Rootfs path / work directory |  buildroot/output/target/   |   build/tmp/work/qemuarm64-poky-linux/core-image-ecen5013/1.0-r0/rootfs|
 
  
