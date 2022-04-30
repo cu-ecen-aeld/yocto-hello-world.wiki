@@ -36,7 +36,7 @@ Below is the step-by-step procedure to add a simple package, hello world to buil
 
   https://github.com/cu-ecen-aeld/buildroot-external/blob/ecen5013-hello-world/base_external/Config.in 
 
-7. Now, since an external package needs to be added, we must enable it in buildroot. Go to the buildroot directory and trigger the “make menuconfig” 
+7. Now, since an external package needs to be added, we must enable it in buildroot. Go to the buildroot directory and trigger the `make menuconfig` 
    command. In this menu choose external options and then enable aesd-hello-world package using “space bar”. Then save the changes by navigating to the 
    save button. The screenshot below illustrates this. 
 
@@ -63,7 +63,7 @@ Below is the step-by-step procedure to add a simple package, hello world to Yoct
    a custom layer into which we add all relevant multiple recipes, which are built as part of this custom layer. This avoids the creation of a new 
    layer for each recipe.
 
-2. Enter the poky directory and execute the “source oe-init-build-env” command in order to set the environment for bitbake utility.
+2. Enter the poky directory and execute the `source oe-init-build-env` command in order to set the environment for bitbake utility.
 
 3. Now, to create the layer and its necessary files within that layer execute the below command from the root (base folder) of Yocto sources.
  ```bash
@@ -142,16 +142,14 @@ Below is the step-by-step procedure to add a simple package, hello world to Yoct
 
 # Comparison between Buildroot and Yocto build system
 
-
+The table below compares the procedure for build related tasks between Buildroot and Yocto build systems:
   
-| Sr.No |                               |     Buildroot      | Yocto          |
-| ---------------- | ---------------    | ---------------- | ---------------- |
-|  1    |Setting Target configuration    |  cd  buildroot/ | cd meta-ecen5013/recipes-ecen5013/images|
-|       |                                |   make menuconfig     |      add/edit core-image-ecen5013.bb |
-|  2    |  Build Target image            |  make -c buildroot defconfig | bitbake core-image-ecen5013 |
-|  3    |External Recipe/package files location  |  ex.  example.mk |   ex. example-config_0.1.bb |
-|       |                                | path: base_external/package/|  path: meta-layer/recipe-example/examples/|
-|  4    | Builtin Recipe/package location               | path: buildroot/package/    | path: poky/ |   
-|  5    | Rootfs path / work directory |  buildroot/output/target/   |   build/tmp/work/qemuarm64-poky-linux/core-image-ecen5013/1.0-r0/rootfs|
+| Procedure          |     Buildroot    | Yocto          |
+| ---------------    | ---------------- | ---------------- |
+| Setting Target configuration            |  cd  buildroot make menuconfig  | cd meta-ecen5013/recipes-ecen5013/images, add/edit core-image-ecen5013.bb |
+| Build Target image                      |  make -c buildroot defconfig | bitbake core-image-ecen5013 |
+| View/add External Recipe/package files  |  base_external/package/example/example.mk |  meta-layer/recipe-example/examples/example-config_0.1.bb |
+| View/add builtin Recipe/package  files  | path: buildroot/package/    | path: poky/ |   
+| View rootfs path/work directory |  buildroot/output/target/   |   build/tmp/work/**machine name (qeumarm...)**/**image-name (core-image-XXX)**/1.0-r0/rootfs |
 
  
